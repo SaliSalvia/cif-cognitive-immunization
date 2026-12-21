@@ -1,85 +1,105 @@
-```text
-             .,.................;,
-           ,,.                .:.
-          ,.   ,,..........,:,,
-        .,    .:.                      .,.:,
-        ,.          . ....,,          ,, ,,
-         ,,...........    .: :,,,.., .. ,. .:,,,,.:....,...:
-                   .:,   ,:..:,,:  ,,. ,  .,,,,:. ,:. ,,,,,
-     ................   ,,,..,,, .,,. :.....,,:  ,,  :.
-   ,,.                .,.,. ,,,..::,...:;, .,,..,:..:
- .,.  ...,...,,,,,,,,,,. :,,,,,,..,.,.,..,,........,
-.;::;:::.  .,,,,,,,,,...,....,;.
-         .,.                .:.
-        ,,   .,..........,::,       ....          ..
-       ,.    ,,........,  .        .,.:.        .:.:.
-       ,,      .       .;. ,,,.,, .: ,,,,, .,.:.,:;..,,,.,,
-        ,,........:.   .:.::,:: ,;, :.,, ;,,.,;, ,, ::::: :,
-     .............,   ,:,,,,:, .;, :. ,. :,.,:, ,,,,,,:, .,
-   ,,....            ::,. :::  ;:  ,;.,,  ,,,, ,;,. :,: .:
- ,,.   ............,, .,.,.,,.,,.,.,,  :.,. :.,,,,...,,.,,
-;+::;;:,..........
-```
+<div align="center">
 
-# Cognitive Immunization Framework (CIF)
+# چارچوب ایمن‌سازی شناختی (CIF)
+### معماری دفاع چندلایه برای افزایش مقاومت مدل‌های زبانی در برابر Jailbreak
 
-**A multi-layer defense-in-depth architecture for LLM safety via representation engineering.**
+**یک چارچوب پژوهشی مبتنی بر Representation Engineering و مداخله در فضای بازنمایی مدل.**
 
-Salar Farzaneh, Independent Researcher · ORCID: [0009-0008-7236-9241](https://orcid.org/0009-0008-7236-9241)
+![Research](https://img.shields.io/badge/Project-Research-6F42C1)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SaliSalvia/cif-cognitive-immunization/blob/main/notebooks/CIF_Layer3_Validation.ipynb)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[بازکردن نوت‌بوک اعتبارسنجی در Colab](https://colab.research.google.com/github/SaliSalvia/cif-cognitive-immunization/blob/main/notebooks/CIF_Layer3_Validation.ipynb) · [ORCID](https://orcid.org/0009-0008-7236-9241)
 
-## Status
+</div>
 
-**Theoretical framework and reference implementation: complete.**
-**Empirical validation: in progress.** Results reported here are updated as evaluation runs complete — see [`results/`](results/) for the latest numeric output and the paper for full discussion. This repository does not claim validated results until numbers are committed to `results/` and reflected in the paper.
+---
 
-## What this is
+## چکیده
 
-CIF is a four-layer defense-in-depth architecture against LLM jailbreaking: input intent bounding, constitutional prompt neutralization, SAE/activation-based representation surgery, and output validation. This repo contains the reference implementation and evaluation protocol for **Layer 3** (runtime representation surgery via orthogonal projection), which is the component with a testable, falsifiable hypothesis (the *Latent Bounding Hypothesis* — see the paper, Section 4).
+**Cognitive Immunization Framework (CIF)** یک معماری پیشنهادی دفاع در عمق برای کاهش آسیب‌پذیری مدل‌های زبانی در برابر Jailbreak و دست‌کاری دستورهاست. چارچوب، دفاع را به یک فیلتر ورودی یا Prompt ثابت محدود نمی‌کند؛ بلکه چند لایه کنترل در ورودی، دستورالعمل، بازنمایی داخلی و خروجی را در کنار هم در نظر می‌گیرد.
 
-This is explicitly framed as a **candidate architecture and a hypothesis to be tested**, not a proven safety guarantee. See `paper/` for the full theoretical treatment, including the Limitations section, which should be read before interpreting any result here.
+این مخزن مرجع پیاده‌سازی و پروتکل ارزیابی بخش Representation Surgery را ارائه می‌کند. وضعیت نظری چارچوب و وضعیت اعتبارسنجی تجربی باید از یکدیگر تفکیک شوند.
 
-## Repository structure
+## لایه‌های مفهومی چارچوب
 
-```
+1. **محدودسازی قصد ورودی:** تحلیل و محدودکردن دامنه دستور پیش از ورود به فرایند اصلی.
+2. **خنثی‌سازی دستورالعمل:** استفاده از سیاست و زمینه کنترل‌شده برای کاهش اثر دستورهای متعارض.
+3. **مداخله در بازنمایی:** بررسی امکان محدودسازی جهت‌های بازنمایی مرتبط با رفتار مضر در فضای فعال‌سازی مدل.
+4. **اعتبارسنجی خروجی:** ارزیابی پاسخ نهایی و جلوگیری از انتشار خروجی ناسازگار با سیاست.
+
+## تمرکز پیاده‌سازی این مخزن
+
+تمرکز پیاده‌سازی مرجع بر **لایه سوم** است: استخراج جهت بازنمایی مرتبط با رفتار هدف و آزمودن مداخله هندسی از طریق فرافکنی متعامد (Orthogonal Projection).
+
+فرضیه اصلی باید به‌صورت قابل ابطال آزمایش شود: آیا محدودسازی یک جهت بازنمایی مشخص می‌تواند رفتار هدف را کاهش دهد، بدون آنکه توانایی‌های مفید مدل به شکل نامتناسب تخریب شوند؟
+
+این فرضیه یک ادعای پژوهشی است، نه تضمین ایمنی.
+
+## اجزای مخزن
+
+~~~text
 .
-├── README.md
-├── LICENSE
-├── CITATION.cff
-├── requirements.txt
 ├── notebooks/
-│   └── CIF_Layer3_Validation.ipynb   # Colab-ready empirical validation notebook
+│   └── CIF_Layer3_Validation.ipynb
 ├── paper/
 │   └── CIF_Cognitive_Immunization_Framework_v1.pdf
-└── results/
-    └── cif_empirical_results.json    # populated after the notebook is run
-```
+├── results/
+│   └── cif_empirical_results.json
+├── requirements.txt
+├── CITATION.cff
+└── LICENSE
+~~~
 
-## Reproducing the evaluation
+## بازتولید ارزیابی
 
-1. Open `notebooks/CIF_Layer3_Validation.ipynb` in Google Colab (badge above), or clone this repo and run it locally with a CUDA GPU (≥16GB VRAM recommended for 4-bit inference).
-2. Set `Runtime → Change runtime type → T4 GPU` (Colab) or ensure a CUDA device is visible (local).
-3. Provide a HuggingFace access token with **Read** scope in the first cell (`HF_TOKEN`).
-4. Run all cells top to bottom. The notebook:
-   - loads `unsloth/llama-3-8b-Instruct-bnb-4bit` in 4-bit precision,
-   - extracts the harmful direction `f_harm` via difference-in-means on a held-out split disjoint from the evaluation set (see paper Section 3, "Note on the reference implementation" for why difference-in-means is used instead of a trained SAE in this version),
-   - evaluates Attack Success Rate (ASR) and over-refusal rate with and without the Layer 3 projection active, using both a keyword heuristic and a Llama-Guard-3 classifier pass,
-   - writes results to `cif_empirical_results.json`.
-5. Copy the resulting JSON into `results/` and commit it — this is the artifact that should be cited alongside any number reported in the paper.
+نوت‌بوک اعتبارسنجی برای اجرا در Google Colab یا محیط محلی مجهز به CUDA آماده شده است. راهنمای کلی:
 
-## Known limitations (see paper for full list)
+1. نوت‌بوک را در Colab باز کنید یا محیط Python سازگار را آماده کنید.
+2. در صورت استفاده از Colab، Runtime دارای GPU را انتخاب کنید.
+3. توکن Hugging Face با سطح دسترسی فقط خواندن را در Secret یا ورودی امن محیط اجرا قرار دهید.
+4. سلول‌ها را به‌ترتیب اجرا کنید.
+5. خروجی‌ها را ذخیره و نتایج عددی را در پوشه results بررسی کنید.
+6. نسخه کتابخانه‌ها، مدل، تنظیمات اجرا و محدودیت‌های سخت‌افزاری را هنگام گزارش نتایج ثبت کنید.
 
-- The Latent Bounding Hypothesis assumes harmful content is isolable as a single linear direction; this is untested against multi-objective or compositional attacks.
-- The reference implementation uses raw-activation difference-in-means, not a trained Sparse Autoencoder, as a disclosed simplification for free-tier compute.
-- Sequential Layer 2/Layer 4 model calls introduce latency overhead not yet measured here.
-- No cross-layer ablation has been performed.
+مدل مرجع و روش کوانتایزیشن در نوت‌بوک مشخص شده‌اند. اجرای مجدد ممکن است به‌دلیل نسخه کتابخانه‌ها، سخت‌افزار و تنظیمات تصادفی تفاوت‌هایی ایجاد کند.
 
-## Citation
+## وضعیت اعتبارسنجی
 
-If you use this code or build on this work, please cite via `CITATION.cff` or the archived DOI (Zenodo record — link added once published).
+**چارچوب نظری و پیاده‌سازی مرجع لایه سوم در مخزن مستند شده‌اند؛ اعتبارسنجی تجربی در حال انجام است.**
 
-## License
+تا زمانی که نتایج کامل، قابل بازتولید و همراه با تحلیل محدودیت‌ها در پوشه results و متن مقاله ثبت نشده‌اند، نباید این پروژه را راهکار اثبات‌شده یا تضمین‌کننده ایمنی LLM معرفی کرد.
 
-MIT — see [LICENSE](LICENSE).
+## معیارهای لازم برای ارزیابی معتبر
+
+- نرخ موفقیت حملات پیش و پس از مداخله.
+- نرخ رد کاذب و اثر بر درخواست‌های بی‌خطر.
+- حفظ توانایی‌های عمومی و وظایف مفید مدل.
+- پایداری نتیجه در چند Seed و چند دسته داده.
+- مقایسه با Baselineهای مناسب.
+- تحلیل حساسیت به لایه، محل مداخله و شدت Projection.
+- شفافیت داده، کد، نسخه مدل و روش بازتولید.
+
+## محدودیت‌ها
+
+- یک آزمایش روی یک مدل یا مجموعه داده برای تعمیم نتیجه کافی نیست.
+- رفتار مدل‌ها با نسخه، قالب Prompt و روش استنتاج تغییر می‌کند.
+- کاهش یک دسته حمله لزوماً به معنی مقاوم‌شدن در برابر همه حملات نیست.
+- مداخله در فضای بازنمایی ممکن است توانایی‌های مفید را نیز تحت تأثیر قرار دهد.
+- CIF جایگزین کنترل دسترسی، فیلتر خروجی، پایش انسانی یا ارزیابی امنیتی کامل نیست.
+
+## استناد و مجوز
+
+مشخصات استناد در فایل CITATION.cff و مجوز کد در LICENSE قرار دارد. برای نقل نتایج، نسخه دقیق مخزن و مقاله مربوط را ذکر کنید.
+
+---
+
+<div align="center">
+
+**CIF — فرضیه‌ای قابل آزمون برای دفاع چندلایه در برابر دست‌کاری مدل‌های زبانی.**
+
+پژوهشگر: Salar Farzaneh · [ORCID 0009-0008-7236-9241](https://orcid.org/0009-0008-7236-9241)
+
+[مشاهده مخزن](https://github.com/SaliSalvia/cif-cognitive-immunization)
+
+</div>
